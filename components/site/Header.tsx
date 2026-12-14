@@ -33,9 +33,8 @@ export default function Header() {
             <Link className="navlink" href="/pricing">Pricing</Link>
           </nav>
           <span className="desk flex-1" />
-          <Link href="/login" className="desk px-4 font-medium">Sign in</Link>
-          <Link href="/get-started" className="desk btn ghost">Book a Demo</Link>
-          <Link href="/signup" className="btn">Try for free</Link>
+          <Link href="/login" className="desk btn ghost">Sign in</Link>
+          <Link href="/signup" className="btn">Sign up</Link>
           <button className="burger ml-3" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "×" : "☰"}</button>
         </div>
       </header>
@@ -44,7 +43,7 @@ export default function Header() {
           <p className="eyebrow mt-2">Product</p>{productLinks.map(([s, n]) => <Link key={s} href={`/product/${s}`}>{n}</Link>)}
           <p className="eyebrow mt-5">Solutions</p>{solutionLinks.map(([s, n]) => <Link key={s} href={`/solutions/${s}`}>{n}</Link>)}
           <p className="eyebrow mt-5">More</p>{[...resourceLinks, ...companyLinks].map(([h, n]) => <Link key={h} href={h}>{n}</Link>)}
-          <p className="eyebrow mt-5">Account</p><Link href="/login">Sign in</Link><Link href="/get-started">Book a Demo</Link>
+          <p className="eyebrow mt-5">Account</p><Link href="/login">Sign in</Link><Link href="/signup">Sign up</Link>
         </div>
       )}
     </>

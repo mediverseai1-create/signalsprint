@@ -15,7 +15,7 @@ export default function Footer({ title = "Start with a sentence, finish with a p
             {col("Solutions", solutionLinks.map(([s, n]) => [`/solutions/${s}`, n] as const))}
             {col("Resources", [...resourceLinks])}
             {col("Company", [...companyLinks])}
-            {col("Talk to us", [["/contact", "Contact sales"], ["/get-started", "Book a demo"], ["/login", "Sign in"]])}
+            {col("Talk to us", [["/contact", "Contact sales"], ["/signup", "Sign up"], ["/login", "Sign in"]])}
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-5">
             {col("Playbooks", playbooks.map((p) => [`/customers/${p.slug}`, p.name] as const))}

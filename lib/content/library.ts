@@ -55,7 +55,7 @@ export const useCases = [
 
 export const events = [
   ["Self-paced", "Workshop: your first signal-based sequence", "Follow the guide in our documentation and have a sequence running in under an hour.", "/docs"],
-  ["On request", "Live product walkthrough", "Thirty minutes on your own use case. Pick a time that suits you.", "/get-started"],
+  ["Self-paced", "Try it on your own market", "Create a free account and run your first account research.", "/signup"],
   ["Self-paced", "Deliverability check-up", "Run a domain check and work through the fixes.", "/product/deliverability"],
 ];
 
