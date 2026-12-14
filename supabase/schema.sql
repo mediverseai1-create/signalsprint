@@ -169,6 +169,11 @@ do $$ declare t text; begin
   end loop;
 end $$;
 
+-- Table privileges. New Supabase projects do not grant these automatically; row-level security still applies.
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on workspaces, members, invites, companies, contacts, signals, sequences, steps, enrollments, tasks, calls, plays, domain_checks, messages, notifications, usage_events, api_keys, payment_requests, leads to authenticated, service_role;
+grant insert on leads to anon;
+
 -- Chat history is private to its author.
 create policy p_all on messages for all to authenticated using (user_id = auth.uid() and is_member(workspace_id)) with check (user_id = auth.uid() and is_member(workspace_id));
 create policy p_read on workspaces for select to authenticated using (is_member(id));

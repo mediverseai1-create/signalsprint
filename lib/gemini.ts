@@ -7,8 +7,11 @@ type Ctx = Awaited<ReturnType<typeof session>>;
 export async function generate(system: string, turns: { role: "user" | "model"; text: string }[], json = false): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("AI is not configured yet. Add GEMINI_API_KEY to the server environment.");
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+  // Try the configured model first, then fall back if it is retired or overloaded.
+  const models = [...new Set([process.env.GEMINI_MODEL || "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"])];
+  let res!: Response;
+  for (const model of models) {
+    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
@@ -16,8 +19,10 @@ export async function generate(system: string, turns: { role: "user" | "model"; 
       contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
       ...(json ? { generationConfig: { responseMimeType: "application/json" } } : {}),
     }),
-    signal: AbortSignal.timeout(45_000),
-  });
+    signal: AbortSignal.timeout(25_000),
+    });
+    if (res.ok || ![404, 429, 500, 503].includes(res.status)) break;
+  }
   if (!res.ok) throw new Error(res.status === 429 ? "The AI service is busy. Try again in a minute." : "The AI service returned an error.");
   const data = await res.json();
   const text = data.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("").trim();

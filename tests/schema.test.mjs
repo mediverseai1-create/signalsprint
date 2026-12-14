@@ -16,8 +16,6 @@ test("schema, isolation, credits and invites", async () => {
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
     grant usage on schema auth, public to anon, authenticated, service_role;
     grant execute on function auth.uid() to anon, authenticated, service_role;
-    alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-    alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
   `);
   const schema = readFileSync(new URL("../supabase/schema.sql", import.meta.url), "utf8");
   await db.exec(schema);
@@ -67,7 +65,7 @@ test("schema, isolation, credits and invites", async () => {
 
   await db.exec("reset role; set test.uid = ''; set role anon");
   await db.exec("insert into leads(kind,name,email) values ('demo','n','e@x.test')");
-  assert.equal(await one("select count(*)::int from leads"), 0);
-  assert.equal(await one("select count(*)::int from contacts"), 0);
+  await assert.rejects(db.query("select * from leads"), /permission denied/);
+  await assert.rejects(db.query("select * from contacts"), /permission denied/);
   await assert.rejects(db.query(`select consume_credits('${wa}',1,'x')`), /permission denied/);
 });

@@ -40,7 +40,7 @@ const check = <T extends { error: { code?: string } | null }>(r: T, dup = "That 
   if (r.error) throw new UserError(r.error.code === "23505" ? dup : "The database rejected that change.");
   return r;
 };
-const need = (ctx: Ctx, plan: PlanId) => { if (!atLeast(ctx.plan, plan)) throw new UserError(`This needs the ${plan} plan. See Billing to upgrade.`); };
+const need = (ctx: Ctx, plan: PlanId) => { if (!atLeast(ctx.plan, plan)) throw new UserError(`This needs the ${plan === "base" ? "Starter" : plan} plan. See Billing to upgrade.`); };
 const obj = <T extends z.ZodRawShape>(form: FormData, shape: T) => z.object(shape).parse(Object.fromEntries(form));
 const brief = (ctx: Ctx) => `Product: ${ctx.ws.brief_product || "not provided"}\nIdeal customer: ${ctx.ws.brief_audience || "not provided"}\nTone: ${ctx.ws.brief_tone || "clear and friendly"}`;
 

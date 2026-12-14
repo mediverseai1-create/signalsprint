@@ -7,7 +7,7 @@ export const metadata = { title: "Pricing" };
 
 const Y = "✓", N = "—";
 const table: [string, [string, ...string[]][]][] = [
-  ["Pricing & credits", [["Price", "$0", "$20/seat monthly", "$60/seat monthly", "Custom annual"], ["Credits per month", "100", "800/seat", "2,400/seat", "20,000 pool"], ["Seats", "3", "Unlimited", "Unlimited", "Unlimited"]]],
+  ["Pricing & credits", [["Price", "$0", "$47/seat monthly", "$97/seat monthly", "Custom annual"], ["Credits per month", "100", "800/seat", "2,400/seat", "20,000 pool"], ["Seats", "3", "Unlimited", "Unlimited", "Unlimited"]]],
   ["Data & research", [["Contacts and companies", Y, Y, Y, Y], ["CSV import and export", Y, Y, Y, Y], ["Website research", Y, Y, Y, Y], ["Agent chat", Y, Y, Y, Y]]],
   ["Signals", [["Hiring (public job boards)", Y, Y, Y, Y], ["News", Y, Y, Y, Y], ["Website changes", Y, Y, Y, Y], ["Product events via API", N, N, N, Y]]],
   ["Sequencing & deliverability", [["Email, call and social steps", Y, Y, Y, Y], ["AI copywriting", Y, Y, Y, Y], ["Click-to-call logging", Y, Y, Y, Y], ["SPF, DKIM, DMARC checks", Y, Y, Y, Y]]],
