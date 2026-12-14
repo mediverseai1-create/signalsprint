@@ -22,7 +22,7 @@ Needs a plan that includes Node.js Web Apps (check the current plan list).
 
 1. hPanel → Websites → Add website → Node.js Web App → import this repository from GitHub, branch `main`.
 2. Framework: Next.js. Node version: 22 (or 24).
-3. Build command: `npm run build`. Start command: `npm start`. Output directory: `.next`.
+3. Build command: `npm run build` (keep the Webpack flag: Turbopack fails on Hostinger). Start command: `npm start`. Output directory: `.next`.
 4. Add the variables below **before the first build**. `NEXT_PUBLIC_*` values are compiled in, so redeploy after changing them.
 5. Deploy, then open `/api/health` to confirm `supabase` and `ai` are `true`.
 6. Custom domain: add it to the website in hPanel, point its DNS to the records hPanel shows (keep existing MX records), enable SSL, then update `NEXT_PUBLIC_SITE_URL` and the Supabase URLs and redeploy.
