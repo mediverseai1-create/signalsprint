@@ -34,7 +34,7 @@
 .announce button{position:absolute;right:14px;font-size:20px;cursor:pointer}
 .header{position:sticky;top:0;z-index:50;background:var(--bg)}
 .header .wrap{display:flex;align-items:center;height:64px;gap:8px}
-.logo{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:23px;letter-spacing:-.06em;margin-right:24px}
+.logo{display:inline-flex;align-items:center;gap:7px;color:#3b1613;font-weight:700;font-size:22px;letter-spacing:-.04em;margin-right:24px}
 .navlink{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;cursor:pointer;background:none}
 .navlink:hover{text-decoration:underline;text-underline-offset:6px}
 .drop{position:relative}
