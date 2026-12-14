@@ -1,6 +1,7 @@
 /** Plain Node server output: runs with `next start` on Hostinger Node.js hosting. */
 const nextConfig = {
   poweredByHeader: false,
+  outputFileTracingRoot: import.meta.dirname,
   async headers() {
     return [{ source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
