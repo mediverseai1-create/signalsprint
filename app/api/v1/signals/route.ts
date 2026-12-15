@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   const key = req.headers.get("authorization")?.match(/^Bearer (ss_[a-f0-9]{48})$/)?.[1];
   if (!key) return Response.json({ error: "Missing or malformed API key" }, { status: 401 });
   const db = admin();
-  if (!db) return Response.json({ error: "API is not configured" }, { status: 503 });
+  if (!db) return Response.json({ error: "The API is unavailable" }, { status: 503 });
   const { data: k } = await db.from("api_keys").select("workspace_id").eq("key_hash", sha256(key)).maybeSingle();
   if (!k) return Response.json({ error: "Invalid API key" }, { status: 401 });
   const ws = k.workspace_id;

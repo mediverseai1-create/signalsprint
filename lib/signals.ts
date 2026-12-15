@@ -12,7 +12,7 @@ export async function siteText(domain: string) {
   const title = decode(text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
   const desc = decode(text.match(/<meta[^>]+name=["']description["'][^>]+content="([^"]*)"/i)?.[1] ?? "");
   const body = text.replace(/<(script|style|noscript|svg)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 6000);
-  return { head: `${title} — ${desc}`.slice(0, 500), body };
+  return { head: `${title}: ${desc}`.slice(0, 500), body };
 }
 
 async function hiring(board: string): Promise<Found[]> {

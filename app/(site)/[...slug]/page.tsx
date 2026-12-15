@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/site/Footer";
-import LeadForm from "@/components/site/LeadForm";
 import { Intro } from "@/components/site/Blocks";
-import { articles, changelog, events, integrations, playbooks, posts, useCases } from "@/lib/content/library";
+import { articles, changelog, integrations, playbooks, posts, useCases } from "@/lib/content/library";
 import { pages, type Section } from "@/lib/content/pages";
 
 type View = { title: string; eyebrow?: string; intro: string; body: React.ReactNode };
@@ -46,10 +45,6 @@ function resolve([root, id, extra]: string[]): View | null {
   if (id && root !== "legal") return null;
   if (root === "resources") return { title: "Content library", intro: "Guides, templates and playbooks in one place.", body: cards(articles.map(([k, t, h]) => ({ href: h, kicker: k, title: t }))) };
   if (root === "changelog") return { title: "What's new at SignalSprint", intro: "Every meaningful change, newest first.", body: <>{changelog.map(([d, t, items]) => <div key={d} className="grid gap-4 border-t py-8 md:grid-cols-[220px_1fr]" style={{ borderColor: "var(--line)" }}><p>{d}</p><div><h3 className="mb-3">{t}</h3><ul className="list-disc pl-5">{items.map((i) => <li key={i}>{i}</li>)}</ul></div></div>)}</> };
-  if (root === "events") return { title: "Events", intro: "Sessions and self-paced workshops to get you moving.", body: cards(events.map(([k, t, d, h]) => ({ href: h, kicker: k, title: t, text: d }))) };
-  if (root === "contact") return { title: "Talk to us", intro: "Sales questions, Business pricing or support: send a note and we will get back to you.", body: <LeadForm kind="contact" /> };
-  if (root === "partner-program") return { title: "SignalSprint Partner Program", intro: "For consultants and agencies who help teams build outbound that works.", body: <>{prose(pages["partner-program"].sections)}<LeadForm kind="partner" /></> };
-  if (root === "careers") return { title: pages.careers.title, intro: pages.careers.intro, body: <>{prose(pages.careers.sections)}<LeadForm kind="careers" /></> };
   const key = root === "legal" ? `legal/${id}` : root;
   const p = Object.hasOwn(pages, key) ? pages[key] : null;
   return p ? { title: p.title, intro: p.intro, body: prose(p.sections) } : null;

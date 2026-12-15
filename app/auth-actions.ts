@@ -51,15 +51,3 @@ export async function logout() {
   if (configured()) await (await supabase()).auth.signOut();
   redirect("/");
 }
-
-export async function lead(_: string, form: FormData): Promise<string> {
-  const r = z.object({
-    kind: z.enum(["demo", "contact", "partner", "careers"]), name: z.string().trim().min(1, "Enter your name.").max(120), email,
-    company: z.string().max(200).optional(), message: z.string().max(4000).optional(),
-  }).safeParse(Object.fromEntries(form));
-  if (!r.success) return r.error.issues[0].message;
-  if (form.get("website")) return "Thank you, we will be in touch.";
-  if (!configured()) return "This form is not connected yet, so your message was not sent.";
-  const { error } = await (await supabase()).from("leads").insert(r.data);
-  return error ? "Something went wrong and your message was not sent." : "Thank you, we will be in touch.";
-}

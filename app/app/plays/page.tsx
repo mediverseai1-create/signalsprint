@@ -28,7 +28,7 @@ export default async function Plays({ searchParams }: { searchParams: Promise<{ 
           <Field label="Only job titles containing (comma separated)" name="title_filter" />
           <Submit>Create play</Submit>
         </form>
-      ) : <p className="mt-6"><Link className="underline" href="/app/sequences">Create a sequence first →</Link></p>)}
+      ) : <p className="mt-6"><Link className="underline" href="/app/sequences">Create a sequence first</Link></p>)}
     </>
   );
 }

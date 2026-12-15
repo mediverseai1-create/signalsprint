@@ -16,7 +16,7 @@ export const playbooks = [
 const post = (slug: string, title: string, date: string, summary: string, body: [string, string][]) => ({ slug, title, date, summary, body });
 export const posts = [
   post("why-signals", "Why timing beats volume", "2026-11-24", "A smaller list with a real reason to write is more useful than a large list without one.", [["The problem with more", "Adding volume to weak outreach mostly adds noise. Recipients learn to ignore you and providers learn to filter you."], ["What a signal gives you", "A dated, checkable fact: a role was posted, a page was rewritten, a user tried a feature. It tells you who to write to and what to say first."], ["A practical habit", "Scan your top accounts each Monday and write only to those where something moved. Keep the rest for later."]]),
-  post("first-sequence", "Writing a first sequence that respects the reader", "2026-11-10", "Three touches, plain language and an easy way to say no.", [["Step one", "Say why you are writing now. One observation, one idea, one question."], ["Step two", "Add something useful that stands alone, such as a short checklist."], ["Step three", "Close politely and stop. Respecting silence protects your name."]]),
+  post("first-sequence", "Writing a first sequence that respects the reader", "2026-11-10", "Three touches, plain language and a clear way to opt out.", [["Step one", "Say why you are writing now. One observation, one idea, one question."], ["Step two", "Add something useful that stands alone, such as a short checklist."], ["Step three", "Close politely and stop. Respecting silence protects your name."]]),
   post("authentication", "SPF, DKIM and DMARC without the headache", "2026-10-27", "What each record does and the order to set them up.", [["SPF", "A list of servers allowed to send for your domain. Keep it to one record."], ["DKIM", "A signature added by your mail provider. Turn it on in their admin panel and publish the key."], ["DMARC", "Start with p=none to observe, then tighten once legitimate mail passes."]]),
   post("review-ai-drafts", "How to review an AI draft in thirty seconds", "2026-10-13", "Check the facts, cut the filler and sound like yourself.", [["Check the facts", "Every claim about the recipient should trace to something you can open."], ["Cut the opening", "If the first line could be sent to anyone, delete it."], ["Read it aloud", "If you would not say it, do not send it."]]),
 ];
@@ -53,14 +53,8 @@ export const useCases = [
   uc("data-gaps", "Operations and data", "Find missing details", "Which contacts are missing an email, phone or company?"),
 ];
 
-export const events = [
-  ["Self-paced", "Workshop: your first signal-based sequence", "Follow the guide in our documentation and have a sequence running in under an hour.", "/docs"],
-  ["Self-paced", "Try it on your own market", "Create a free account and run your first account research.", "/signup"],
-  ["Self-paced", "Deliverability check-up", "Run a domain check and work through the fixes.", "/product/deliverability"],
-];
-
 export const articles = [
-  ["Guide", "The signal-first prospecting guide", "/blog/why-signals"], ["Template", "Three-step introduction sequence", "/blog/first-sequence"],
+  ["Guide", "The signal-first prospecting guide", "/blog/why-signals"], ["Sequence", "Three-step introduction sequence", "/blog/first-sequence"],
   ["Checklist", "Email authentication checklist", "/blog/authentication"], ["Guide", "Reviewing AI drafts", "/blog/review-ai-drafts"],
   ["Playbook", "Hiring signal playbook", "/customers/hiring-signal"], ["Playbook", "Trial sign-up playbook", "/customers/trial-users"],
   ["Playbook", "Dormant deal playbook", "/customers/dormant"], ["Reference", "Product documentation", "/docs"],

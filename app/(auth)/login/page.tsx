@@ -8,7 +8,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const q = await searchParams;
   return (
     <form action={login} className="grid gap-4">
-      <h1 style={{ fontSize: 44 }}>Welcome back</h1>
+      <h1 style={{ fontSize: 44 }}>Sign in to SignalSprint</h1>
       {q.msg && <p className="flash" role="status">{q.msg}</p>}
       <input type="hidden" name="next" value={q.next ?? "/app"} />
       <label><span className="label">Email</span><input className="field" type="email" name="email" autoComplete="email" required /></label>

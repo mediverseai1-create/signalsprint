@@ -21,7 +21,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {([["Contacts", contacts.count], ["Companies", companies.count], ["Tasks due", due.count], ["Meetings", meetings.count]] as const).map(([l, v]) => <div key={l} className="panel kpi">{l}<b>{v ?? 0}</b></div>)}
       </div>
-      {todo.length > 0 && <div className="panel mt-5 p-5"><h3>Get set up</h3><ul className="mt-2">{todo.map(([, t, h]) => <li key={h} className="py-1"><Link className="underline" href={h}>{t} →</Link></li>)}</ul></div>}
+      {todo.length > 0 && <div className="panel mt-5 p-5"><h3>Get set up</h3><ul className="mt-2">{todo.map(([, t, h]) => <li key={h} className="py-1"><Link className="underline" href={h}>{t}</Link></li>)}</ul></div>}
       <div className="grid gap-5 lg:grid-cols-2">
         <div><h3 className="mt-7">Latest signals</h3><Table head={["Date", "Company", "Signal"]} empty="No signals yet." rows={(signals.data ?? []).map((s: any) => [when(s.created_at), s.companies?.name, s.title])} /></div>
         <div><h3 className="mt-7">Next tasks</h3><Table head={["Due", "Channel", "Contact"]} empty="Nothing queued." rows={(tasks.data ?? []).map((t: any) => [when(t.due_on), <span className="tag" key="c">{t.channel}</span>, `${t.contacts?.first_name} ${t.contacts?.last_name}`])} /></div>

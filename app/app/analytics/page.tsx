@@ -13,7 +13,7 @@ export default async function Analytics() {
   const t = tasks.data ?? [], c = calls.data ?? [];
   const sent = t.filter((x) => x.status === "done" || x.status === "replied");
   const replied = t.filter((x) => x.status === "replied").length;
-  const kpis = [["Touches completed", sent.length], ["Replies", replied], ["Reply rate", sent.length ? `${Math.round((replied / sent.length) * 100)}%` : "—"], ["Calls logged", c.length], ["Connected", c.filter((x) => x.outcome === "connected" || x.outcome === "meeting").length], ["Meetings", contacts.count ?? 0]] as const;
+  const kpis = [["Touches completed", sent.length], ["Replies", replied], ["Reply rate", sent.length ? `${Math.round((replied / sent.length) * 100)}%` : "n/a"], ["Calls logged", c.length], ["Connected", c.filter((x) => x.outcome === "connected" || x.outcome === "meeting").length], ["Meetings", contacts.count ?? 0]] as const;
   const days = Array.from({ length: 14 }, (_, i) => new Date(Date.now() - (13 - i) * 864e5).toISOString().slice(0, 10));
   const counts = days.map((d) => sent.filter((x) => x.completed_at?.slice(0, 10) === d).length);
   const max = Math.max(1, ...counts);
@@ -30,7 +30,7 @@ export default async function Analytics() {
       </div>
       <h3 className="mt-8">By sequence</h3>
       <Table head={["Sequence", "Enrolled", "Completed", "Replies", "Reply rate"]} empty="No sequences yet."
-        rows={(seqs.data ?? []).map((s: any) => { const d = sent.filter((x) => x.sequence_id === s.id); const r = d.filter((x) => x.status === "replied").length; return [s.name, s.enrollments[0]?.count ?? 0, d.length, r, d.length ? `${Math.round((r / d.length) * 100)}%` : "—"]; })} />
+        rows={(seqs.data ?? []).map((s: any) => { const d = sent.filter((x) => x.sequence_id === s.id); const r = d.filter((x) => x.status === "replied").length; return [s.name, s.enrollments[0]?.count ?? 0, d.length, r, d.length ? `${Math.round((r / d.length) * 100)}%` : "n/a"]; })} />
       <h3 className="mt-8">By teammate</h3>
       <Table head={["Teammate", "Completed tasks", "Calls"]} empty="No members." rows={(members.data ?? []).map((m) => [m.email, sent.filter((x) => x.completed_by === m.user_id).length, c.filter((x) => x.user_id === m.user_id).length])} />
     </>

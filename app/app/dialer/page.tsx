@@ -17,7 +17,7 @@ export default async function Dialer({ searchParams }: { searchParams: Promise<{
       <Table head={["Contact", "Latest signal", "Call", "Outcome"]} empty="Add phone numbers to contacts to build your call list."
         rows={(list ?? []).map((c: any) => [
           <div key="n"><b>{c.first_name} {c.last_name}</b><br />{c.title} {c.companies?.name && `· ${c.companies.name}`}</div>,
-          <div key="s" className="max-w-xs">{sig?.find((s) => s.company_id === c.company_id)?.title ?? "—"}</div>,
+          <div key="s" className="max-w-xs">{sig?.find((s) => s.company_id === c.company_id)?.title ?? "None"}</div>,
           <a key="c" className="btn sm" href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a>,
           <form key="f" action={logCall} className="flex flex-wrap gap-1"><input type="hidden" name="contact_id" value={c.id} /><input type="hidden" name="back" value="/app/dialer" />
             <select className="field" style={{ width: 140 }} name="outcome" aria-label="Outcome">{["connected", "voicemail", "no_answer", "wrong_number", "meeting"].map((o) => <option key={o}>{o}</option>)}</select>

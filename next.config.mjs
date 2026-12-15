@@ -3,7 +3,10 @@ const nextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: import.meta.dirname,
   async redirects() {
-    return [{ source: "/get-started", destination: "/signup", permanent: false }];
+    return [
+      ...["/get-started", "/contact"].map((source) => ({ source, destination: "/signup", permanent: false })),
+      ...["/careers", "/partners", "/partner-program", "/events"].map((source) => ({ source, destination: "/about", permanent: false })),
+    ];
   },
   async headers() {
     return [{ source: "/(.*)", headers: [

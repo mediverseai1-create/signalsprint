@@ -12,22 +12,22 @@ export default function Header() {
   useEffect(() => { setOpen(false); (document.activeElement as HTMLElement | null)?.blur(); }, [path]);
   return (
     <>
-      {bar && <div className="announce"><Link href="/product/dialer">New: click-to-call with outcome logging. See how it works →</Link><button aria-label="Dismiss" onClick={() => setBar(false)}>×</button></div>}
+      {bar && <div className="announce"><Link href="/product/dialer">New: click-to-call with automatic outcome logging</Link><button aria-label="Dismiss" onClick={() => setBar(false)}>×</button></div>}
       <header className="header">
         <div className="wrap">
           <Link href="/" aria-label="SignalSprint home"><Logo /></Link>
           <nav className="desk flex items-center">
-            <div className="drop"><button className="navlink">Product ⌄</button>
+            <div className="drop"><button className="navlink">Product</button>
               <div className="menu">
-                <Link href="/product/agents" className="banner photo" style={{ backgroundImage: "url(/art/dusk.jpg)" }}>✦ Agents →</Link>
-                <div className="grid3">{productLinks.slice(1).map(([s, n, i]) => <Link key={s} href={`/product/${s}`}><span className="accent">{i}</span>{n}</Link>)}</div>
+                <Link href="/product/agents" className="banner photo" style={{ backgroundImage: "url(/art/dusk.jpg)" }}>Agents</Link>
+                <div className="grid3">{productLinks.slice(1).map(([s, n]) => <Link key={s} href={`/product/${s}`}>{n}</Link>)}</div>
               </div>
             </div>
-            <div className="drop"><button className="navlink">Solutions ⌄</button>
+            <div className="drop"><button className="navlink">Solutions</button>
               <div className="menu"><div className="grid3">{solutionLinks.map(([s, n]) => <Link key={s} href={`/solutions/${s}`}>{n}</Link>)}</div></div>
             </div>
             <Link className="navlink" href="/customers">Customers</Link>
-            <div className="drop"><button className="navlink">Resources ⌄</button>
+            <div className="drop"><button className="navlink">Resources</button>
               <div className="menu"><div className="grid3">{resourceLinks.map(([h, n]) => <Link key={h} href={h}>{n}</Link>)}</div></div>
             </div>
             <Link className="navlink" href="/pricing">Pricing</Link>
@@ -35,7 +35,7 @@ export default function Header() {
           <span className="desk flex-1" />
           <Link href="/login" className="desk btn ghost">Sign in</Link>
           <Link href="/signup" className="btn">Sign up</Link>
-          <button className="burger ml-3" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "×" : "☰"}</button>
+          <button className="burger ml-3" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><span className="bars" /></button>
         </div>
       </header>
       {open && (

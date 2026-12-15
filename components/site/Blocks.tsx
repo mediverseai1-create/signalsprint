@@ -25,7 +25,7 @@ export function Intro({ eyebrow, title, text, children }: { eyebrow?: string; ti
 export function Marketing({ page }: { page: Page }) {
   return (
     <>
-      <Intro eyebrow={page.eyebrow} title={page.title} text={page.intro}><Link href="/signup" className="btn mt-6">Try for free</Link></Intro>
+      <Intro eyebrow={page.eyebrow} title={page.title} text={page.intro}><Link href="/signup" className="btn mt-6">Sign up</Link></Intro>
       <div className="wrap"><div className="photo rounded-sm p-6 md:p-16" style={{ backgroundImage: "url(/art/crowd.jpg)" }}><div className="mx-auto max-w-2xl"><Demo {...page.features[0].demo} i={2} /></div></div></div>
       <section className="wrap" style={{ marginTop: 100 }}>
         <h2 className="mb-8">{page.statsTitle}</h2>
@@ -37,14 +37,13 @@ export function Marketing({ page }: { page: Page }) {
             <div>
               <p className="eyebrow mb-3">{f.eyebrow}</p><h2 style={{ fontSize: "clamp(30px,3vw,40px)" }}>{f.title}</h2><p className="mt-4" style={{ color: "var(--soft)" }}>{f.text}</p>
               <ul className="my-5 flex flex-col items-start gap-2">{f.points.map((p) => <li className="pill" key={p}>{p}</li>)}</ul>
-              <Link href="/docs" className="btn ghost">Learn more</Link>
             </div>
             <Demo {...f.demo} i={i} />
           </section>
         ))}
       </div>
       <Faqs items={page.faqs} />
-      <Footer title="Give your next week a better start" />
+      <Footer title="Make next week your highest-output week" />
     </>
   );
 }

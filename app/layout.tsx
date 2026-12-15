@@ -7,7 +7,7 @@ const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", axes: [
 
 export const metadata: Metadata = {
   title: { default: "SignalSprint | Turn buying signals into conversations", template: "%s | SignalSprint" },
-  description: "Research accounts, spot buying signals and run outreach from one workspace.",
+  description: "The AI-native revenue engine for B2B teams: analyze accounts, rank buying signals and automate outreach from one workspace.",
 };
 
 export default function Root({ children }: { children: React.ReactNode }) {

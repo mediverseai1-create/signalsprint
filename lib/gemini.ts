@@ -6,7 +6,7 @@ type Ctx = Awaited<ReturnType<typeof session>>;
 
 export async function generate(system: string, turns: { role: "user" | "model"; text: string }[], json = false): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error("AI is not configured yet. Add GEMINI_API_KEY to the server environment.");
+  if (!key) throw new Error("The AI service is unavailable. Try again later.");
   // Try the configured model first, then fall back if it is retired or overloaded.
   const models = [...new Set([process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"])];
   let res: Response | undefined;
